@@ -1064,15 +1064,6 @@ function initialiseFrenchStudy() {
 
 document.addEventListener('DOMContentLoaded', initialiseFrenchStudy);
 
-'''
-
-app = Path('/mnt/data/_french_work/app.js')
-source = app.read_text(encoding='utf-8')
-marker = '        /* ==========================================================================\n           9. INITIALIZE ALL EVENT LISTENERS SAFELY'
-assert source.count(marker) == 1, 'French runtime insertion marker not unique'
-source = source.replace(marker, french_runtime if False else open('/tmp/french-runtime.js', encoding='utf-8').read() + marker)
-app.write_text(source, encoding='utf-8')
-print('Inserted French runtime logic')
 
         /* ==========================================================================
            9. INITIALIZE ALL EVENT LISTENERS SAFELY
