@@ -39,6 +39,28 @@ service cloud.firestore {
         !value.matches('.*[<>].*');
     }
 
+    function validBook(map, key) {
+      return !(key in map) || (map[key] is string && map[key].size() <= 40);
+    }
+
+    function validDate(map, key) {
+      return !(key in map) ||
+        (map[key] is string && map[key].matches('^([0-9]{4}-[0-9]{2}-[0-9]{2})?$'));
+    }
+
+    function validStudySettings() {
+      let data = request.resource.data;
+      let subjectIds = ['aardrijkskunde', 'wiskunde', 'frans'];
+      return data.keys().hasAll(['subjects', 'books', 'testDates', 'updatedAt']) &&
+        data.keys().hasOnly(['subjects', 'books', 'testDates', 'updatedAt']) &&
+        data.subjects is list && data.subjects.size() <= 3 && data.subjects.hasOnly(subjectIds) &&
+        data.books is map && data.books.keys().hasOnly(subjectIds) &&
+        validBook(data.books, 'aardrijkskunde') && validBook(data.books, 'wiskunde') && validBook(data.books, 'frans') &&
+        data.testDates is map && data.testDates.keys().hasOnly(subjectIds) &&
+        validDate(data.testDates, 'aardrijkskunde') && validDate(data.testDates, 'wiskunde') && validDate(data.testDates, 'frans') &&
+        data.updatedAt == request.time;
+    }
+
     // The browser may only consume an owned voucher as part of the same
     // atomic transaction that creates/updates the current VIP session.
     function validCouponUse(uid, itemId) {
@@ -106,6 +128,13 @@ service cloud.firestore {
           (resource.data.get('Lifetime-VIP', false) == true && request.resource.data.lifetimeVipActive is bool));
 
       allow delete: if false;
+
+      // "Mijn boeken": chosen textbooks, subjects and next test dates.
+      match /settings/{docId} {
+        allow read: if signedInAs(uid);
+        allow create, update: if signedInAs(uid) && docId == 'study' && validStudySettings();
+        allow delete: if false;
+      }
 
       match /inventory/{itemId} {
         allow read: if signedInAs(uid);
