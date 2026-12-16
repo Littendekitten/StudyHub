@@ -22,6 +22,8 @@ from firebase_admin import auth, credentials, firestore
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
+from coins import register_coin_routes
+
 
 PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "kitacat-studyhub").strip()
 SERVICE_ACCOUNT_JSON = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON", "").strip()
@@ -490,6 +492,10 @@ def redeem_vip_code():
         "durationSeconds": duration_seconds,
         "message": "Gelukt! Je VIP-Coupon is toegevoegd aan je inventory. ✨",
     })
+
+
+# StudyCoins and leaderboard (see coins.py).
+register_coin_routes(app, DB, authenticated)
 
 
 @app.errorhandler(413)
