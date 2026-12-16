@@ -32,7 +32,19 @@ import {
             { id: 16, para: '1.4', term: 'Sedimentgesteente', def: 'Samengeperste lagen sediment: zandsteen (uit zand), schalie (uit klei), kalksteen (uit schelpen). Gelaagd en bevat vaak fossielen.' },
             { id: 17, para: 'Kaart', term: 'Reliëf', def: 'Hoogteverschillen in een landschap. Wordt op kaarten weergegeven met kleuren, hoogtelijnen, cijfers en schaduw.' },
             { id: 18, para: 'Kaart', term: 'Hoogtelijnen', def: 'Lijnen op een topografische kaart die punten van gelijke hoogte verbinden. Hoe dichter bij elkaar, hoe steiler de helling.' },
-            { id: 19, para: 'Kaart', term: 'Hoogtezones', def: 'Laagland (0-200m), Heuvelland (200-500m), Middelgebergte (500-1500m), Hooggebergte (>1500m).' }
+            { id: 19, para: 'Kaart', term: 'Hoogtezones', def: 'Laagland (0-200m), Heuvelland (200-500m), Middelgebergte (500-1500m), Hooggebergte (>1500m).' },
+            {"id": 20, "para": "1.5", "term": "Hoog-Nederland", "def": "Het deel van Nederland dat boven zeeniveau ligt en waar reliëf voorkomt. De grond is er ouder dan tienduizend jaar."},
+            {"id": 21, "para": "1.5", "term": "Landijs", "def": "Een grote massa ijs die tijdens een ijstijd uit het noorden (Scandinavië) over Nederland schoof."},
+            {"id": 22, "para": "1.5", "term": "Stuwwal", "def": "Een heuvelrug van zand en grind die door het landijs omhoog is geduwd."},
+            {"id": 23, "para": "1.5", "term": "Zwerfsteen", "def": "Een grote steen uit Scandinavië die door het ijs is meegevoerd en bij het smelten is achtergebleven."},
+            {"id": 24, "para": "1.5", "term": "Smeltwaterdal", "def": "Een dal waardoor bij het afsmelten van het landijs veel water stroomde. Toen het ijs weg was, viel het droog."},
+            {"id": 25, "para": "1.5", "term": "Toendra", "def": "Het koude landschap zoals Nederland er ongeveer 200.000 jaar geleden uitzag."},
+            {"id": 26, "para": "1.6", "term": "Laag-Nederland", "def": "Het lage, natte deel van Nederland dat grotendeels onder zeeniveau ligt, met veel klei en veen."},
+            {"id": 27, "para": "1.6", "term": "Veen", "def": "Grondsoort uit plantenresten die zich in een moeras onder water en zonder zuurstof ophopen."},
+            {"id": 28, "para": "1.6", "term": "Zeeklei", "def": "Klei die de zee heeft gesedimenteerd toen zij het land regelmatig overstroomde."},
+            {"id": 29, "para": "1.6", "term": "Terp (wierde)", "def": "Een heuvel van mest, klei en afval waarop mensen woonden om droog te blijven."},
+            {"id": 30, "para": "1.6", "term": "Polder", "def": "Een gebied omringd door dijken waarin de mens de waterstand regelt."},
+            {"id": 31, "para": "1.6", "term": "Gemaal", "def": "Een gebouw met pompen dat de waterstand in een polder regelt."}
         ];
 
         const prebuiltTests = [
@@ -106,6 +118,31 @@ import {
                     { id: 318, para: '1.4', points: 2, type: 'open', question: 'Waarom erodeert een rivier in een hooggebergte veel sterker dan in een heuvelland?', modelAnswer: 'In een hooggebergte zijn grotere hoogteverschillen. Daardoor stroomt de rivier sneller en is de schurende werking van stenen en zand veel groter.', keywords: ['hoogteverschillen', 'sneller', 'schurende'] },
                     { id: 319, para: '1.3', points: 1, type: 'mc', question: 'Hoelang doet een rivier erover om een diep V-dal uit te schuren?', options: ['Tientallen jaren', 'Honderden jaren', 'Miljoenen jaren', 'Enkele maanden'], correct: 2, explanation: 'Erosie is een heel traag proces dat miljoenen jaren duurt.' },
                     { id: 320, para: '1.4', points: 2, type: 'open', question: 'Wat wordt bedoeld met het begrip "sedimentatie"?', modelAnswer: 'Het neerleggen/afzetten van verweerd materiaal (zoals grind, zand of klei) door water, wind of ijs.', keywords: ['neerleggen', 'afzetten', 'materiaal'] }
+                ]
+            },
+            {
+                title: 'Toets: Nederland (§ 1.5 & 1.6) en herhaling',
+                questions: [
+                    {"id": 501, "para": "1.5", "points": 1, "type": "mc", "question": "Wat zijn twee kenmerken van de landschappen in Hoog-Nederland?", "options": ["Boven zeeniveau en met reliëf", "Onder zeeniveau en vlak", "Veel veen en polders", "Alleen duinen en zeeklei"], "correct": 0, "explanation": "Hoog-Nederland ligt boven zeeniveau en er komt reliëf voor."},
+                    {"id": 502, "para": "1.5", "points": 1, "type": "mc", "question": "Tot welke lijn kwam het landijs in Nederland?", "options": ["Groningen - Zwolle - Arnhem", "Haarlem - Utrecht - Nijmegen", "Rotterdam - Breda - Eindhoven", "Middelburg - Tilburg - Venlo"], "correct": 1, "explanation": "Het landijs kwam niet verder dan de lijn Haarlem - Utrecht - Nijmegen."},
+                    {"id": 503, "para": "1.5", "points": 1, "type": "mc", "question": "Waar kwam het landijs vandaan dat Nederland bereikte?", "options": ["Uit de Alpen", "Uit Engeland", "Uit Scandinavië", "Uit de Pyreneeën"], "correct": 2, "explanation": "Ongeveer 200.000 jaar geleden schoven gletsjers uit Scandinavië door Nederland."},
+                    {"id": 504, "para": "1.5", "points": 1, "type": "mc", "question": "Wie waren de eerste bewoners van Hoog-Nederland?", "options": ["Schapenherders", "Jagers", "Akkerbouwers", "Vissers"], "correct": 1, "explanation": "De eerste bewoners waren jagers."},
+                    {"id": 505, "para": "1.5", "points": 1, "type": "mc", "question": "Wat is een nadeel van zandgrond?", "options": ["Hij overstroomt vaak", "Hij is niet vruchtbaar", "Er kan geen bos op groeien", "Hij ligt onder zeeniveau"], "correct": 1, "explanation": "Zandgrond is niet vruchtbaar."},
+                    {"id": 506, "para": "1.5", "points": 2, "type": "open", "question": "Leg uit hoe de stuwwallen zijn ontstaan.", "modelAnswer": "Het landijs schoof over Nederland en duwde het zand en grind omhoog. Zo ontstonden de stuwwallen.", "keywords": ["landijs", "duwde", "zand", "grind", "omhoog"]},
+                    {"id": 507, "para": "1.5", "points": 2, "type": "open", "question": "Waarom bewijzen zwerfstenen dat er ijs in Nederland is geweest?", "modelAnswer": "Zwerfstenen komen uit Scandinavië en zijn zo groot dat alleen ijs genoeg kracht heeft om ze te vervoeren.", "keywords": ["scandinavie", "groot", "ijs", "vervoer"]},
+                    {"id": 508, "para": "1.5", "points": 2, "type": "open", "question": "Hoe maakten boeren vroeger de zandgrond vruchtbaar?", "modelAnswer": "De boeren kapten het bos en er ontstond heide waarop schapen liepen. De mest van de schapen werd naar de akkers gebracht.", "keywords": ["heide", "schapen", "mest", "akkers"]},
+                    {"id": 509, "para": "1.5", "points": 2, "type": "open", "question": "Waarom zijn de stuwwallen niet meer aaneengesloten?", "modelAnswer": "Grote hoeveelheden smeltwater hebben delen tussen de stuwwallen weggespoeld.", "keywords": ["smeltwater", "weggespoeld"]},
+                    {"id": 601, "para": "1.6", "points": 1, "type": "mc", "question": "Waar zijn klei en veen ontstaan?", "options": ["Op de zandbanken", "Voor de zandbanken", "Achter de zandbanken", "Boven op de stuwwallen"], "correct": 2, "explanation": "De zandbanken beschermden tegen de sterke stroming van de zee. Erachter ontstonden waddenzeeën en moerassen."},
+                    {"id": 602, "para": "1.6", "points": 1, "type": "mc", "question": "Waartegen beschermden de terpen in Midden-Nederland?", "options": ["Zeewater", "Rivierwater", "Smeltwater", "Grondwater"], "correct": 1, "explanation": "Terpen in Noord-Nederland beschermden tegen zeewater, die in Midden-Nederland tegen rivierwater."},
+                    {"id": 603, "para": "1.6", "points": 1, "type": "mc", "question": "Wat is een andere naam voor een terp?", "options": ["Stuwwal", "Wierde", "Polder", "Gemaal"], "correct": 1, "explanation": "Terpen heten ook wel wierden of woerden."},
+                    {"id": 604, "para": "1.6", "points": 1, "type": "mc", "question": "Wat doet een gemaal in een droge periode in de meeste polders?", "options": ["Water de polder in pompen", "De dijk verhogen", "Zout water uit de zee halen", "De polder helemaal droogleggen"], "correct": 0, "explanation": "In een droge periode wordt water de polder in gepompt voor de landbouw."},
+                    {"id": 605, "para": "1.6", "points": 1, "type": "mc", "question": "Welke grondsoort vind je vooral in Laag-Nederland?", "options": ["Löss", "Zeeklei", "Zand", "Grind"], "correct": 1, "explanation": "Zeeklei en duinzand horen vooral bij Laag-Nederland."},
+                    {"id": 606, "para": "1.6", "points": 2, "type": "open", "question": "Leg uit waarom de waterstand in een polder geregeld moet worden.", "modelAnswer": "Een polder is een soort badkuip die bij veel neerslag vol kan lopen. Daarom pompt een gemaal het water weg.", "keywords": ["badkuip", "neerslag", "vol", "gemaal"]},
+                    {"id": 607, "para": "1.6", "points": 2, "type": "open", "question": "Hoe is veen ontstaan?", "modelAnswer": "In een moeras hopen plantenresten zich onder water op, zonder zuurstof.", "keywords": ["moeras", "plantenresten", "water", "zuurstof"]},
+                    {"id": 608, "para": "1.6", "points": 2, "type": "open", "question": "Hoe komt het dat er in Laag-Nederland veel klei ligt?", "modelAnswer": "De zee overstroomde regelmatig het land en sedimenteerde daar klei.", "keywords": ["zee", "overstroomde", "sedimenteerde"]},
+                    {"id": 701, "para": "1.1", "points": 1, "type": "mc", "question": "Wat is de juiste volgorde bij het ontstaan van een fossiel in de Dolomieten?", "options": ["Schelp begraven, fossiel, zee wordt kleiner, omhoog gedrukt, gebergte", "Gebergte, schelp begraven, zee wordt kleiner, fossiel, omhoog gedrukt", "Zee wordt kleiner, gebergte, schelp begraven, omhoog gedrukt, fossiel", "Fossiel, schelp begraven, gebergte, zee wordt kleiner, omhoog gedrukt"], "correct": 0, "explanation": "De schelp wordt begraven en versteent. Daarna botsen de platen en wordt de zeebodem omhoog gedrukt."},
+                    {"id": 702, "para": "1.2", "points": 1, "type": "mc", "question": "Onder welke omstandigheden verloopt chemische verwering snel?", "options": ["Hoge temperaturen en veel vocht", "Lage temperaturen en droog", "Alleen bij strenge vorst", "Hoge temperaturen en droog"], "correct": 0, "explanation": "Warmte en vocht versnellen chemische verwering."},
+                    {"id": 703, "para": "1.3", "points": 2, "type": "open", "question": "Op welke drie manieren komt materiaal bij een puinwaaier naar beneden, en hoe heet dat?", "modelAnswer": "Vallend, rollend en glijdend. Dit heet massabeweging.", "keywords": ["val", "rol", "glij", "massabeweging"]}
                 ]
             }
         ];
@@ -210,12 +247,13 @@ import {
             const isFrenchTab = tabName.startsWith('french-');
             const isAccountTab = tabName === 'account';
             const isPremiumTab = tabName === 'premium';
+            if (!['quiz', 'grading', 'results', 'account'].includes(tabName) && timerInterval) clearInterval(timerInterval);
 
             if (isAccountTab) {
                 if (window.studyHubCurrentTab !== 'account') window.studyHubReturnTab = window.studyHubCurrentTab || 'home';
             } else {
                 window.studyHubCurrentTab = tabName;
-                if (tabName === 'home' || isPremiumTab) {
+                if (tabName === 'home' || tabName === 'books' || isPremiumTab) {
                     document.body.classList.remove('subject-open', 'math-open', 'french-open');
                 } else if (isMathTab) {
                     document.body.classList.add('subject-open', 'math-open');
@@ -234,10 +272,10 @@ import {
 
             document.body.classList.toggle(
                 'premium-subject-context',
-                !isAccountTab && tabName !== 'home' && !isPremiumTab && document.body.classList.contains('premium-mode')
+                !isAccountTab && tabName !== 'home' && tabName !== 'books' && !isPremiumTab && document.body.classList.contains('premium-mode')
             );
 
-            const sections = ['home', 'premium', 'tests', 'generator', 'quiz', 'grading', 'results', 'learn', 'summary', 'math', 'french', 'account'];
+            const sections = ['home', 'books', 'premium', 'tests', 'generator', 'quiz', 'grading', 'results', 'learn', 'summary', 'math', 'french', 'account'];
             sections.forEach(id => {
                 const el = document.getElementById(`section-${id}`);
                 if (el) el.classList.add('hidden');
@@ -286,6 +324,7 @@ import {
                 button.classList.toggle('active', button.getAttribute('data-premium-tab') === premiumActiveTab);
             });
             updateInstallButtonVisibility(tabName);
+            window.studyHubBooks?.render();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -409,12 +448,13 @@ import {
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = `mc-option ${isSelected ? 'selected' : ''}`;
+                    btn.setAttribute('aria-pressed', String(isSelected));
                     btn.innerHTML = `
                         <div style="display:flex;align-items:center;">
                             <span class="mc-letter">${String.fromCharCode(65 + i)}</span>
                             <span>${opt}</span>
                         </div>
-                        <span>${isSelected ? '✅' : ''}</span>
+                        <span class="choice-dot" aria-hidden="true"></span>
                     `;
                     btn.addEventListener('click', () => {
                         userAnswers[q.id] = { mcChoice: i };
@@ -488,13 +528,14 @@ import {
         function gradeWithFallback(q, studentAnswer) {
             const answer = normalizeStudyText(studentAnswer);
             const keywords = (q.keywords || []).map(normalizeStudyText).filter(Boolean);
-            const matched = keywords.filter(word => answer.includes(word));
-            const missing = keywords.filter(word => !answer.includes(word));
+            const has = word => ` ${answer}`.includes(` ${word}`);
+            const matched = keywords.filter(has);
+            const missing = keywords.filter(word => !has(word));
             const ratio = keywords.length ? matched.length / keywords.length : (answer.length >= 35 ? 1 : 0);
             let points = 0;
 
             if (ratio >= 0.65 || (matched.length >= 3 && ratio >= 0.5)) points = q.points;
-            else if (ratio >= 0.25 || matched.length >= 1) points = Math.max(1, Math.floor(q.points / 2));
+            else if (ratio >= 0.25 || matched.length >= 1) points = Math.floor(q.points / 2);
 
             let feedback;
             if (points === q.points) {
@@ -603,7 +644,7 @@ import {
                 div.className = `review-card ${stateClass}`;
                 div.innerHTML = `
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
-                        <strong style="color:#fff;font-size:0.95rem;">${idx + 1}. ${q.question}</strong>
+                        <strong style="color:var(--text-main);font-size:0.95rem;">${idx + 1}. ${q.question}</strong>
                         <span class="tag ${tagClass}" style="flex-shrink:0;">${earned} / ${q.points} pt</span>
                     </div>
                     <div class="user-answer-box">${escapeHtml(userStr)}</div>
@@ -738,7 +779,7 @@ import {
                 }
                 const selected = balancedQuestionSelection(pool, Math.min(count, pool.length));
                 activeQuizQuestions = selected.map(question => ({ ...question }));
-                const topicLabels = {'all':'heel hoofdstuk 1','1.1':'§ 1.1 · Gebergten','1.2':'§ 1.2 · Verwering','1.3':'§ 1.3 · Erosie','1.4':'§ 1.4 · Sedimentatie','Kaart':'kaartvaardigheden'};
+                const topicLabels = {'all':'heel hoofdstuk 1','1.1':'§ 1.1 · Gebergten','1.2':'§ 1.2 · Verwering','1.3':'§ 1.3 · Erosie','1.4':'§ 1.4 · Sedimentatie','1.5':'§ 1.5 · Hoog-Nederland','1.6':'§ 1.6 · Laag-Nederland','Kaart':'kaartvaardigheden'};
                 const levelLabels = {basis:'Basis',havo:'Havo 2',uitdaging:'Uitdaging'};
                 activeQuizTitle = `Slimme oefentoets · ${topicLabels[topic] || topic} · ${levelLabels[difficulty]} (${selected.length} vragen)`;
                 if (selected.length < count) showToast(`Er zijn ${selected.length} passende vragen. Je krijgt ze allemaal, zonder dubbele vragen.`);
@@ -956,7 +997,8 @@ function startFrenchQuiz(mode = 'vocabulary') {
         correct, options, source: item.fr
       };
     }),
-    index: 0, score: 0, answered: false, complete: false
+    index: 0, score: 0, answered: false, complete: false,
+    style: frenchElement('french-quiz-style')?.value || 'practice', given: []
   };
   switchTab('french-quiz');
   renderFrenchQuizQuestion();
@@ -974,16 +1016,30 @@ function renderFrenchQuizQuestion() {
   const next = frenchElement('french-quiz-next');
   if (!progress || !fill || !direction || !question || !options || !feedback || !score || !next) return;
 
+  const review = frenchElement('french-quiz-review');
+  review.replaceChildren();
   if (state.complete) {
+    if (state.style === 'test') {
+      state.score = state.questions.filter((q, i) => state.given[i] === q.correct).length;
+      review.append(...state.questions.map((q, i) => {
+        const card = document.createElement('article');
+        card.className = `test-review-item ${state.given[i] === q.correct ? 'good' : 'bad'}`;
+        const title = document.createElement('strong'); title.textContent = q.prompt;
+        const text = document.createElement('p');
+        text.textContent = state.given[i] === q.correct ? `Goed: ${q.correct}` : `Jouw antwoord: ${state.given[i]} · Juist: ${q.correct}`;
+        card.append(title, text);
+        return card;
+      }));
+    }
     progress.textContent = 'Quiz afgerond';
     fill.style.width = '100%';
     direction.textContent = 'JOUW RESULTAAT';
-    question.textContent = `Je hebt ${state.score} van de ${state.questions.length} vragen goed!`;
+    question.textContent = `Je hebt ${state.score} van de ${state.questions.filter(q => !q.retry).length} vragen goed!`;
     options.replaceChildren();
-    feedback.textContent = state.score === state.questions.length
+    feedback.textContent = state.score === state.questions.filter(q => !q.retry).length
       ? 'Fantastisch! Alles goed. 🎉'
       : 'Goed geoefend! Bekijk de kaarten nog eens en probeer opnieuw.';
-    score.textContent = `Eindscore: ${state.score}/${state.questions.length}`;
+    score.textContent = `Eindscore: ${state.score}/${state.questions.filter(q => !q.retry).length}`;
     next.disabled = false;
     next.textContent = 'Opnieuw oefenen ↻';
     return;
@@ -996,9 +1052,14 @@ function renderFrenchQuizQuestion() {
   question.textContent = item.prompt;
   options.replaceChildren();
   feedback.textContent = '';
-  score.textContent = `Score: ${state.score}`;
+  score.textContent = state.style === 'test' ? 'Toets' : `Score: ${state.score}`;
   next.disabled = true;
-  next.textContent = state.index === state.questions.length - 1 ? 'Bekijk resultaat →' : 'Volgende vraag →';
+  next.textContent = state.index === state.questions.length - 1 ? (state.style === 'test' ? 'Inleveren' : 'Bekijk resultaat →') : 'Volgende vraag →';
+
+  if (state.style === 'type') {
+    renderFrenchTypedQuestion(state, item, options, feedback, score, next);
+    return;
+  }
 
   item.options.forEach(optionText => {
     const button = document.createElement('button');
@@ -1006,6 +1067,13 @@ function renderFrenchQuizQuestion() {
     button.className = 'french-quiz-option';
     button.textContent = optionText;
     button.addEventListener('click', () => {
+      if (state.style === 'test') {
+        state.given[state.index] = optionText;
+        state.answered = true;
+        [...options.children].forEach(other => other.classList.toggle('selected', other === button));
+        next.disabled = false;
+        return;
+      }
       if (state.answered) return;
       state.answered = true;
       const correct = optionText === item.correct;
@@ -1022,6 +1090,48 @@ function renderFrenchQuizQuestion() {
     options.append(button);
   });
   state.answered = false;
+}
+
+// "s'habiller", accents and capitals should not decide whether an answer counts.
+// Text between brackets is optional and a comma or slash separates alternatives.
+function frenchAnswerMatches(given, correct) {
+  const clean = value => value.toLocaleLowerCase('nl-NL').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘]/g, "'").replace(/[.!?…]/g, '').replace(/\s+/g, ' ').trim();
+  const bare = correct.replace(/\([^)]*\)/g, ' ');
+  const accepted = [correct, bare, ...bare.split(/[,/;]/)].map(clean).filter(Boolean);
+  return accepted.includes(clean(given));
+}
+
+function renderFrenchTypedQuestion(state, item, options, feedback, score, next) {
+  const form = document.createElement('form');
+  form.className = 'typed-answer';
+  const input = document.createElement('input');
+  input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
+  input.setAttribute('aria-label', 'Jouw antwoord');
+  input.placeholder = 'Typ je antwoord';
+  const check = document.createElement('button');
+  check.type = 'submit'; check.className = 'btn btn-secondary'; check.textContent = 'Controleer';
+  form.append(input, check);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (state.answered || !input.value.trim()) return;
+    state.answered = true;
+    const good = frenchAnswerMatches(input.value, item.correct);
+    if (good && !item.retry) state.score++;
+    // A missed word comes back once more at the end of the round.
+    if (!good && !item.retry) {
+      state.questions.push({ ...item, retry: true });
+      next.textContent = 'Volgende vraag →';
+    }
+    feedback.textContent = good ? 'Helemaal goed! ✓' : `Het juiste antwoord is: ${item.correct}`;
+    score.textContent = `Score: ${state.score}`;
+    input.disabled = check.disabled = true;
+    next.disabled = false;
+    next.focus();
+  });
+  options.append(form);
+  state.answered = false;
+  input.focus();
 }
 
 function initialiseFrenchStudy() {
@@ -1138,7 +1248,13 @@ document.addEventListener('DOMContentLoaded', initialiseFrenchStudy);
                 switchTab('tests');
             });
 
-            document.getElementById('btn-finish')?.addEventListener('click', submitQuizForGrading);
+            document.getElementById('btn-finish')?.addEventListener('click', () => {
+                const open = activeQuizQuestions.filter(q => q.type === 'mc'
+                    ? userAnswers[q.id]?.mcChoice === undefined
+                    : !userAnswers[q.id]?.openText?.trim()).length;
+                if (open && !window.confirm(`Je hebt ${open} ${open === 1 ? 'vraag' : 'vragen'} niet beantwoord. Toch inleveren?`)) return;
+                submitQuizForGrading();
+            });
 
             document.getElementById('btn-restart-tests')?.addEventListener('click', () => switchTab('tests'));
             document.getElementById('btn-retry-same')?.addEventListener('click', () => initQuizEngine());
@@ -1303,15 +1419,15 @@ function makeMathVariants(chapter,difficulty='havo'){
     }
     for(let i=0;i<4;i++){
       const [aa,bb,cc]=triples[randInt(0,triples.length-1)],k=randInt(1,hard?3:2),known=aa*k,c=cc*k,missing=bb*k;
-      add(mathQuestion(`De schuine zijde is ${c} cm en één rechthoekszijde is ${known} cm. Bereken de andere rechthoekszijde.`,`${missing} cm`,[`${c-known} cm`,`${Math.sqrt(c*c+known*known)} cm`,`${missing+2} cm`],`b² = c² − a² = ${c}² − ${known}² = ${c*c} − ${known*known} = ${missing*missing}. Dus b = ${missing} cm.`));
+      add(mathQuestion(`De schuine zijde is ${c} cm en één rechthoekszijde is ${known} cm. Bereken de andere rechthoekszijde.`,`${missing} cm`,[`${c-known} cm`,`${prettyNumber(Math.sqrt(c*c+known*known))} cm`,`${missing+2} cm`],`b² = c² − a² = ${c}² − ${known}² = ${c*c} − ${known*known} = ${missing*missing}. Dus b = ${missing} cm.`));
     }
     for(let i=0;i<4;i++){
       const [a,b,c]=triples[randInt(0,triples.length-1)];
       add(mathQuestion(`Een rechthoek is ${a} cm lang en ${b} cm breed. Hoe lang is de diagonaal?`,`${c} cm`,[`${a+b} cm`,`${c+2} cm`,`${Math.abs(a-b)} cm`],`De diagonaal is de schuine zijde: d² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}. Dus d = ${c} cm.`));
     }
     for(let i=0;i<3;i++){
-      const [a,b,c]=triples[randInt(0,triples.length-1)],correct='Ja';
-      add(mathQuestion(`Een driehoek heeft zijden ${a} cm, ${b} cm en ${c} cm. Is dit een rechthoekige driehoek?`,correct,['Nee','Alleen als de kleinste hoek recht is','Dat is niet te bepalen'],`Controleer de langste zijde: ${a}² + ${b}² = ${a*a+b*b} en ${c}² = ${c*c}. De uitkomsten zijn gelijk, dus de driehoek is rechthoekig.`));
+      const [a,b,c0]=triples[randInt(0,triples.length-1)],right=Math.random()<0.5,c=right?c0:c0+1;
+      add({q:`Een driehoek heeft zijden ${a} cm, ${b} cm en ${c} cm. Is dit een rechthoekige driehoek?`,o:['Ja','Nee'],a:right?0:1,e:`Controleer de langste zijde: ${a}² + ${b}² = ${a*a+b*b} en ${c}² = ${c*c}. Die zijn ${right?'gelijk, dus de driehoek is rechthoekig':'niet gelijk, dus de driehoek is niet rechthoekig'}.`});
     }
   }
   return questions;
@@ -1320,7 +1436,10 @@ function buildMathPool(chapter,difficulty='havo'){
   const chapters=chapter==='mix'?[1,3,4,6]:[Number(chapter)];
   return chapters.flatMap(ch=>[...(bank[ch]||[]),...makeMathVariants(ch,difficulty)]);
 }
-function startPractice(chapter, requestedCount=null, generated=false, customPool=null){
+let testMode=false,choices=[];
+function startPractice(chapter, requestedCount=null, generated=false, customPool=null, asTest=false){
+  testMode=asTest;choices=[];
+  $math('testReview').replaceChildren();
   currentChapter=chapter;
   const pool=customPool||buildMathPool(chapter,'havo');
   const defaultCount=chapter==='mix'?16:12;
@@ -1328,7 +1447,7 @@ function startPractice(chapter, requestedCount=null, generated=false, customPool
   currentQuestions=shuffle(pool).slice(0,Math.min(count,pool.length));
   currentIndex=0;correctCount=0;answered=false;
   $math('practiceTitle').textContent=generated?`Slimme oefentoets · ${chapter==='mix'?'Alle hoofdstukken':chapterNames[chapter]}`:(chapter==='mix'?'Oefenmix · Alle hoofdstukken':chapterNames[chapter]);
-  $math('practiceSubtitle').textContent=`${currentQuestions.length} vragen met variaties in getallen en vraagstellingen. Na elk antwoord krijg je de berekening en uitleg.`;
+  $math('practiceSubtitle').textContent=`${currentQuestions.length} vragen. ${testMode?'Toetsmodus: je ziet pas na het inleveren wat goed en fout is.':'Oefenmodus: na elk antwoord krijg je de berekening en uitleg.'}`;
   $math('resultCard').classList.add('hidden');$math('questionCard').classList.remove('hidden');showMathView('practiceView');renderQuestion();
 }
 function renderQuestion(){
@@ -1339,16 +1458,25 @@ function renderQuestion(){
   $math('questionProgress').style.width=`${(currentIndex/currentQuestions.length)*100}%`;
   $math('questionText').textContent=q.q;
   $math('feedback').className='hidden';$math('feedback').innerHTML='';
-  $math('nextQuestion').disabled=true;$math('nextQuestion').textContent=currentIndex===currentQuestions.length-1?'Bekijk resultaat →':'Volgende vraag →';
+  const last=currentIndex===currentQuestions.length-1;
+  $math('nextQuestion').disabled=!testMode;$math('nextQuestion').textContent=last?(testMode?'Inleveren':'Bekijk resultaat →'):'Volgende vraag →';
+  $math('prevQuestion').classList.toggle('hidden',!testMode);$math('prevQuestion').disabled=currentIndex===0;
   $math('answerList').innerHTML='';
   q.o.forEach((answer,i)=>{
     const btn=document.createElement('button');btn.className='answer';
     const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+i);
     const text=document.createElement('span');text.textContent=answer;
+    btn.type='button';
+    if(testMode&&choices[currentIndex]===i)btn.classList.add('selected');
     btn.append(letter,text);btn.addEventListener('click',()=>chooseAnswer(i));$math('answerList').appendChild(btn);
   });
 }
 function chooseAnswer(choice){
+  if(testMode){
+    choices[currentIndex]=choice;
+    [...$math('answerList').querySelectorAll('.answer')].forEach((b,i)=>b.classList.toggle('selected',i===choice));
+    return;
+  }
   if(answered)return;answered=true;
   const q=currentQuestions[currentIndex];
   const buttons=[...$math('answerList').querySelectorAll('.answer')];
@@ -1362,6 +1490,18 @@ function chooseAnswer(choice){
 }
 function finishPractice(){
   $math('questionCard').classList.add('hidden');$math('resultCard').classList.remove('hidden');
+  if(testMode){
+    correctCount=currentQuestions.filter((q,i)=>choices[i]===q.a).length;
+    $math('testReview').replaceChildren(...currentQuestions.map((q,i)=>{
+      const card=document.createElement('article');card.className=`test-review-item ${choices[i]===q.a?'good':'bad'}`;
+      const line=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;card.append(el);};
+      line('strong',`${i+1}. ${q.q}`);
+      line('p',choices[i]===undefined?'Niet beantwoord':`Jouw antwoord: ${q.o[choices[i]]}`);
+      if(choices[i]!==q.a)line('p',`Juiste antwoord: ${q.o[q.a]}`);
+      line('small',q.e);
+      return card;
+    }));
+  }
   const total=currentQuestions.length,pct=Math.round(correctCount/total*100);
   $math('resultScore').textContent=`${correctCount}/${total}`;
   $math('resultTitle').textContent=pct>=80?'Heel sterk gedaan!':pct>=55?'Goed geoefend!':'Blijf oefenen, je komt er!';
@@ -1381,7 +1521,7 @@ function generateMathMix(){
   button.disabled=true;loading.classList.remove('hidden');
   window.setTimeout(()=>{
     button.disabled=false;loading.classList.add('hidden');
-    startPractice(chapter,count,true,pool);
+    startPractice(chapter,count,true,pool,$math('math-mix-mode').value==='test');
     if(pool.length<count)toast(`Er zijn ${pool.length} passende vragen beschikbaar. Je krijgt ze allemaal.`);
   },250);
 }
@@ -1396,8 +1536,14 @@ $math('mixedPractice').addEventListener('click',()=>switchTab('math-mix'));
 $math('math-generate-mix').addEventListener('click',generateMathMix);
 $math('backToOverview').addEventListener('click',()=>switchTab('math-overview'));
 $math('quitPractice').addEventListener('click',()=>switchTab('math-overview'));
-$math('nextQuestion').addEventListener('click',()=>{if(!answered)return;if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion();}else finishPractice();});
-$math('retryChapter').addEventListener('click',()=>startPractice(currentChapter));
+$math('prevQuestion').addEventListener('click',()=>{if(currentIndex>0){currentIndex--;renderQuestion();}});
+$math('nextQuestion').addEventListener('click',()=>{
+if(testMode&&currentIndex===currentQuestions.length-1){
+  const open=currentQuestions.filter((_,i)=>choices[i]===undefined).length;
+  if(open&&!window.confirm(`Nog ${open} ${open===1?'vraag':'vragen'} niet beantwoord. Toch inleveren?`))return;
+}
+if(!testMode&&!answered)return;if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion();}else finishPractice();});
+$math('retryChapter').addEventListener('click',()=>startPractice(currentChapter,currentQuestions.length,false,null,testMode));
 $math('resultOverview').addEventListener('click',()=>switchTab('math-overview'));
 updateProgress();
 window.showMathView=showMathView;
@@ -1454,6 +1600,7 @@ let studyHubVipState = null;
 let stopProfileListener = null;
 let stopInventoryListener = null;
 let stopVipListener = null;
+let stopStudyListener = null;
 let vipTimerHandle = null;
 let expiryToastKey = "";
 let adminCodeNextCursor = null;
@@ -1465,6 +1612,7 @@ const $id = (id) => document.getElementById(id);
 const userDocRef = (uid) => doc(studyHubDb, "users", uid);
 const inventoryCollectionRef = (uid) => collection(studyHubDb, "users", uid, "inventory");
 const vipDocRef = (uid) => doc(studyHubDb, "users", uid, "vip", "current");
+const studyDocRef = (uid) => doc(studyHubDb, "users", uid, "settings", "study");
 const redemptionDocRef = (uid, codeHash) => doc(studyHubDb, "users", uid, "redemptions", codeHash);
 
 function setAuthMessage(message, isError = true) {
@@ -1550,6 +1698,9 @@ function stopUserListeners() {
   if (stopProfileListener) stopProfileListener();
   if (stopInventoryListener) stopInventoryListener();
   if (stopVipListener) stopVipListener();
+  if (stopStudyListener) stopStudyListener();
+  stopStudyListener = null;
+  window.studyHubBooks?.useAccount(null);
   stopProfileListener = stopInventoryListener = stopVipListener = null;
   if (vipTimerHandle) clearInterval(vipTimerHandle);
   vipTimerHandle = null;
@@ -1605,6 +1756,14 @@ function startUserListeners(user) {
     expiryToastKey = "";
     renderAccountState();
   }, (error) => showToast(`VIP-status laden mislukt: ${friendlyFirebaseError(error)}`));
+
+  window.studyHubBooks?.useAccount({
+    uid: user.uid,
+    save: (data) => setDoc(studyDocRef(user.uid), { ...data, updatedAt: serverTimestamp() })
+  });
+  stopStudyListener = onSnapshot(studyDocRef(user.uid), (snapshot) => {
+    window.studyHubBooks?.receive(snapshot.exists() ? snapshot.data() : null);
+  }, (error) => showToast(`Boeken laden mislukt: ${friendlyFirebaseError(error)}`));
 
   if (vipTimerHandle) clearInterval(vipTimerHandle);
   vipTimerHandle = setInterval(refreshVipTimer, 1000);
@@ -1674,7 +1833,7 @@ function renderAccountState() {
   if (content) content.classList.toggle("hidden", !loggedIn);
   if (accountButton) {
     accountButton.classList.toggle("locked", !studyHubUser);
-    accountButton.textContent = studyHubUser ? `⚙ ${studyHubProfile?.username || "Account"}` : "🔒 Account";
+    accountButton.textContent = studyHubUser ? (studyHubProfile?.username || "Account") : "Inloggen";
   }
 
   if (!loggedIn) {

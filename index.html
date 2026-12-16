@@ -12,7 +12,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="style.css?v=20261126-authfix">
+    <link rel="stylesheet" href="style.css?v=20261216">
 </head>
 <body>
 
@@ -48,22 +48,23 @@
             </div>
 
             <nav>
-                <button class="nav-tab-btn active" id="nav-home" data-tab="home">⌂ Overzicht</button>
-                <button class="nav-tab-btn premium-nav hidden" id="nav-premium" data-tab="premium">✦ Study Lab</button>
-                <button class="install-app-btn" id="install-app-btn" type="button" aria-label="Installeer StudyHub op je apparaat">⬇ Installeer app</button>
-                <button class="nav-tab-btn account-nav" id="account-button" type="button" data-tab="account">⚙ Account</button>
-                <button class="nav-tab-btn math-nav" id="nav-math" data-tab="math-overview">∑ Wiskunde</button>
-                <button class="nav-tab-btn math-nav" id="nav-math-mix" data-tab="math-mix">🎲 Oefenmix</button>
-                <button class="nav-tab-btn math-nav" id="nav-math-formulas" data-tab="math-formulas">📐 Formules</button>
-                <button class="nav-tab-btn math-nav" id="nav-math-videos" data-tab="math-videos">▶️ Uitlegvideo's</button>
-                <button class="nav-tab-btn french-nav" id="nav-french-overview" data-tab="french-overview">🇫🇷 Frans</button>
-                <button class="nav-tab-btn french-nav" id="nav-french-vocabulary" data-tab="french-vocabulary">🗂️ Woorden</button>
-                <button class="nav-tab-btn french-nav" id="nav-french-sentences" data-tab="french-sentences">💬 Zinnen</button>
-                <button class="nav-tab-btn french-nav" id="nav-french-grammar" data-tab="french-grammar">📖 Grammatica</button>
-                <button class="nav-tab-btn subject-nav" id="nav-tests" data-tab="tests">🌍 Aardrijkskunde</button>
-                <button class="nav-tab-btn subject-nav" id="nav-generator" data-tab="generator">🎲 Oefenmix</button>
-                <button class="nav-tab-btn subject-nav" id="nav-learn" data-tab="learn">🗂️ Begrippen</button>
-                <button class="nav-tab-btn subject-nav" id="nav-summary" data-tab="summary">📚 Samenvattingen</button>
+                <button class="nav-tab-btn active" id="nav-home" data-tab="home">Overzicht</button>
+                <button class="nav-tab-btn" id="nav-books" type="button" data-tab="books">Mijn boeken</button>
+                <button class="nav-tab-btn premium-nav hidden" id="nav-premium" data-tab="premium">Study Lab</button>
+                <button class="install-app-btn" id="install-app-btn" type="button" aria-label="Installeer StudyHub op je apparaat">Installeer app</button>
+                <button class="nav-tab-btn account-nav" id="account-button" type="button" data-tab="account">Account</button>
+                <button class="nav-tab-btn math-nav" id="nav-math" data-tab="math-overview">Wiskunde</button>
+                <button class="nav-tab-btn math-nav" id="nav-math-mix" data-tab="math-mix">Oefenmix</button>
+                <button class="nav-tab-btn math-nav" id="nav-math-formulas" data-tab="math-formulas">Formules</button>
+                <button class="nav-tab-btn math-nav" id="nav-math-videos" data-tab="math-videos">Uitlegvideo's</button>
+                <button class="nav-tab-btn french-nav" id="nav-french-overview" data-tab="french-overview">Frans</button>
+                <button class="nav-tab-btn french-nav" id="nav-french-vocabulary" data-tab="french-vocabulary">Woorden</button>
+                <button class="nav-tab-btn french-nav" id="nav-french-sentences" data-tab="french-sentences">Zinnen</button>
+                <button class="nav-tab-btn french-nav" id="nav-french-grammar" data-tab="french-grammar">Grammatica</button>
+                <button class="nav-tab-btn subject-nav" id="nav-tests" data-tab="tests">Aardrijkskunde</button>
+                <button class="nav-tab-btn subject-nav" id="nav-generator" data-tab="generator">Oefenmix</button>
+                <button class="nav-tab-btn subject-nav" id="nav-learn" data-tab="learn">Begrippen</button>
+                <button class="nav-tab-btn subject-nav" id="nav-summary" data-tab="summary">Samenvattingen</button>
             </nav>
         </div>
     </header>
@@ -106,38 +107,20 @@
           </div>
         </div>
         <section id="section-home" class="home-page">
-            <div class="panel home-hero">
-                <div class="home-hero-copy">
-                    <div class="home-kicker"><span class="kicker-dot"></span> STUDYHUB · HAVO 2</div>
-                    <h1 class="home-title">Jouw schoolwerk.<br><span>Een stuk makkelijker.</span></h1>
-                    <p class="home-copy">Oefen slimmer met interactieve toetsen, duidelijke uitleg en handige leerstof. Kies je vak en ga verder waar jij wilt.</p>
-                    <div class="home-hero-meta"><span>✦ Leren op jouw tempo</span><span>✓ Direct oefenen</span><span>⌂ Alles op één plek</span></div>
-                </div>
-                <div class="home-visual" aria-hidden="true">
-                    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-                    <div class="visual-center">SH</div>
-                    <div class="visual-float float-book">📘</div><div class="visual-float float-pencil">✏️</div><div class="visual-float float-star">✦</div>
-                </div>
+            <div class="dash-head">
+                <div><p class="dash-kicker">Havo 2</p><h1 id="dash-title">Waar ga je vandaag voor leren?</h1></div>
+                <button class="btn btn-secondary" type="button" data-go="books">Mijn boeken aanpassen</button>
             </div>
-
-            <div class="home-stats">
-                <div class="home-stat"><span class="stat-icon">📚</span><div><strong>3</strong><span>Vakken beschikbaar</span></div></div>
-                <div class="home-stat"><span class="stat-icon">🧩</span><div><strong>16</strong><span>Hoofdstukken om te oefenen</span></div></div>
-                <div class="home-stat"><span class="stat-icon">⚡</span><div><strong>100%</strong><span>Oefenen op jouw tempo</span></div></div>
-            </div>
-
-            <div class="home-section-heading">
-                <div><div class="section-eyebrow">JOUW LEEROMGEVING</div><h2 class="home-section-title">Kies een vak</h2></div>
-                <p>Je kunt een vak openen door op de kaart te klikken.</p>
-            </div>
+            <h2 class="dash-section">Mijn vakken</h2>
             <div class="grid-tests subject-grid">
                 <div class="test-card featured subject-card subject-card-link" role="button" tabindex="0" aria-label="Open het vak Aardrijkskunde" data-open-subject="aardrijkskunde">
                     <div>
                         <div class="subject-icon geo-icon">🌍</div>
                         <div class="card-meta"><span class="tag tag-emerald">Beschikbaar</span><span class="subject-level">HAVO 2</span></div>
                         <h3>Aardrijkskunde</h3>
-                        <p class="card-desc">Hoofdstuk 1 · Landschappen. Oefen gebergten, verwering, erosie, rivieren en kaartvaardigheden.</p>
+                        <p class="card-desc">Hoofdstuk 1 · Landschappen. Oefen § 1.1 t/m 1.6 en kaartvaardigheden.</p>
                     </div>
+                    <div class="subject-meta" data-meta="aardrijkskunde"></div>
                     <div class="card-open-hint"><span>Open Aardrijkskunde</span><span aria-hidden="true">→</span></div>
                 </div>
                 <div class="test-card subject-card subject-card-link math-subject-card" role="button" tabindex="0" aria-label="Open het vak Wiskunde" data-open-subject="wiskunde">
@@ -147,6 +130,7 @@
                         <h3>Wiskunde</h3>
                         <p class="card-desc">H1, H3, H4 en H6. Oefen lineaire formules, gelijkvormigheid, wortels en Pythagoras.</p>
                     </div>
+                    <div class="subject-meta" data-meta="wiskunde"></div>
                     <div class="card-open-hint math-open-hint"><span>Open Wiskunde</span><span aria-hidden="true">→</span></div>
                 </div>
                 <div class="test-card subject-card subject-card-link french-subject-card" role="button" tabindex="0" aria-label="Open het vak Frans" data-open-subject="frans">
@@ -156,9 +140,20 @@
                         <h3>Frans</h3>
                         <p class="card-desc">Vocabulaire, voorbeeldzinnen en grammatica. Leer woorden, oefen vertalingen en herhaal hoofdstuk 1 t/m 8.</p>
                     </div>
+                    <div class="subject-meta" data-meta="frans"></div>
                     <div class="card-open-hint french-open-hint"><span>Open Frans</span><span aria-hidden="true">→</span></div>
                 </div>
             </div>
+        </section>
+
+        <section id="section-books" class="hidden books-page" aria-labelledby="books-title">
+          <div class="dash-head">
+            <div><p class="dash-kicker">Instellen</p><h1 id="books-title">Mijn boeken</h1></div>
+            <button class="btn btn-secondary" type="button" data-go="home">← Terug</button>
+          </div>
+          <p class="books-intro">Kies welke vakken je volgt, welk boek je op school gebruikt en wanneer je volgende toets is. De oefenstof is nog voor elk boek hetzelfde.</p>
+          <div id="books-list" class="books-list"></div>
+          <div class="books-footer"><button class="btn btn-emerald" id="books-save" type="button">Opslaan</button><span id="books-status" role="status" aria-live="polite"></span></div>
         </section>
 
         <!-- PREMIUM STUDY LAB: available only while VIP Premium Experience is enabled -->
@@ -223,9 +218,9 @@
                     <div>
                         <div class="section-eyebrow">AARDRIJKSKUNDE · HAVO 2</div>
                         <h2>Maak een oefentoets die bij jou past</h2>
-                        <p class="subtitle">Kies een paragraaf, niveau en aantal vragen. StudyHub stelt lokaal een gevarieerde oefentoets samen met begripsvragen, toepassingsvragen en open uitlegvragen.</p>
+                        <p class="subtitle">Kies een paragraaf, niveau en aantal vragen. StudyHub stelt een gevarieerde oefentoets samen met begripsvragen, toepassingsvragen en open uitlegvragen.</p>
                     </div>
-                    <span class="tag tag-emerald">Werkt zonder API-key</span>
+                    
                 </div>
                 <div class="subject-action-row">
                     <button class="btn btn-emerald" id="open-geo-generator" type="button">✨ Open toetsgenerator</button>
@@ -241,6 +236,8 @@
                 <article class="test-card"><div><div class="card-meta"><span class="tag tag-blue">§ 1.2</span><span class="topic-emoji">🪨</span></div><h3>Verwering</h3><p class="card-desc">Mechanische en chemische verwering, vorst en kalksteengrotten.</p></div><button class="btn btn-blue btn-full geo-topic-start" data-topic="1.2">Oefen dit onderwerp →</button></article>
                 <article class="test-card"><div><div class="card-meta"><span class="tag tag-purple">§ 1.3</span><span class="topic-emoji">🏞️</span></div><h3>Erosie en massabeweging</h3><p class="card-desc">Zwaartekracht, rivieren, gletsjers, V-dalen en U-dalen.</p></div><button class="btn btn-purple btn-full geo-topic-start" data-topic="1.3">Oefen dit onderwerp →</button></article>
                 <article class="test-card"><div><div class="card-meta"><span class="tag tag-amber">§ 1.4</span><span class="topic-emoji">🌊</span></div><h3>Sedimentatie</h3><p class="card-desc">Rivierlopen, grind, zand, klei, delta's, estuaria en duinen.</p></div><button class="btn btn-emerald btn-full geo-topic-start" data-topic="1.4">Oefen dit onderwerp →</button></article>
+                <article class="test-card"><div><div class="card-meta"><span class="tag tag-emerald">§ 1.5</span><span class="topic-emoji">⛰️</span></div><h3>Hoog-Nederland</h3><p class="card-desc">Landijs, stuwwallen, zwerfstenen en zandgrond.</p></div><button class="btn btn-emerald btn-full geo-topic-start" data-topic="1.5">Oefen dit onderwerp →</button></article>
+                <article class="test-card"><div><div class="card-meta"><span class="tag tag-blue">§ 1.6</span><span class="topic-emoji">🌷</span></div><h3>Laag-Nederland</h3><p class="card-desc">Klei, veen, terpen, dijken en polders.</p></div><button class="btn btn-emerald btn-full geo-topic-start" data-topic="1.6">Oefen dit onderwerp →</button></article>
                 <article class="test-card"><div><div class="card-meta"><span class="tag tag-rose">Vaardigheden</span><span class="topic-emoji">🗺️</span></div><h3>Kaartvaardigheden</h3><p class="card-desc">Reliëf, hoogtelijnen, hellingen en hoogtezones herkennen.</p></div><button class="btn btn-purple btn-full geo-topic-start" data-topic="Kaart">Oefen dit onderwerp →</button></article>
             </div>
         </section>
@@ -253,7 +250,7 @@
                         <h2>✨ Aardrijkskunde oefentoets-generator</h2>
                         <p class="subtitle">StudyHub combineert je lesstof, begrippen en toepassingsvragen tot een nieuwe oefenmix. Vraagvarianten en de volgorde wisselen per toets.</p>
                     </div>
-                    <span class="tag tag-emerald">100% lokaal</span>
+                    
                 </div>
                 <div class="generator-fields">
                     <div>
@@ -264,6 +261,8 @@
                             <option value="1.2">§ 1.2 · Gesteente verandert</option>
                             <option value="1.3">§ 1.3 · Gesteente wordt verplaatst</option>
                             <option value="1.4">§ 1.4 · Grind, zand en klei</option>
+                            <option value="1.5">§ 1.5 · Het landschap in Hoog-Nederland</option>
+                            <option value="1.6">§ 1.6 · Het landschap in Laag-Nederland</option>
                             <option value="Kaart">Kaartvaardigheden · Reliëf en hoogtelijnen</option>
                         </select>
                     </div>
@@ -304,7 +303,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="generator-note"><strong>Hoe maakt StudyHub een toets?</strong><span>De generator gebruikt een gecontroleerde vragenbank, begrippenkaarten en nieuwe varianten. Getallen, voorbeelden, antwoordvolgorde en vraagcombinaties veranderen. Dit is slimme lokale automatisering, geen online AI-model.</span></div>
+                    <div class="generator-note"><strong>Hoe maakt StudyHub een toets?</strong><span>Elke oefentoets bevat een mix van begripsvragen en toepassingsvragen. Voorbeelden, getallen en antwoordopties wisselen per toets.</span></div>
                     <button id="btn-generate-mix" class="btn btn-amber btn-full">✨ Maak mijn oefentoets</button>
                     <div id="gen-loading" class="hidden generator-loading" role="status" aria-live="polite"><div class="spinner"></div><p>StudyHub stelt je oefentoets samen...</p><span>Vragen worden geselecteerd en gecontroleerd.</span></div>
                     <p class="generator-footnote">Open antwoorden worden op kernbegrippen vergeleken. Bekijk altijd ook het modelantwoord.</p>
@@ -418,11 +417,13 @@
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
                         <select id="fc-filter">
-                            <option value="all">Alle Paragrafen (1.1 t/m 1.4 &amp; Kaart)</option>
+                            <option value="all">Alle Paragrafen (1.1 t/m 1.6 &amp; Kaart)</option>
                             <option value="1.1">§ 1.1 Gebergten ontstaan &amp; verslijten</option>
                             <option value="1.2">§ 1.2 Gesteente verandert (Verwering)</option>
                             <option value="1.3">§ 1.3 Gesteente wordt verplaatst (Erosie)</option>
                             <option value="1.4">§ 1.4 Waar blijft grind, zand en klei?</option>
+                            <option value="1.5">§ 1.5 Het landschap in Hoog-Nederland</option>
+                            <option value="1.6">§ 1.6 Het landschap in Laag-Nederland</option>
                             <option value="Kaart">Kaartvaardigheden &amp; Reliëf</option>
                         </select>
                         <input type="text" id="fc-search" placeholder="Zoek op begrip of woord...">
@@ -474,6 +475,20 @@
                     <div class="summary-content">
                         <p><b>Sedimentatie</b> is het neerleggen of afzetten van materiaal wanneer water of wind minder kracht heeft om het te vervoeren.</p>
                         <ul><li><b>Bovenloop:</b> groot verval en veel erosie; vooral grote stenen en grind.</li><li><b>Middenloop:</b> het verval wordt kleiner; grind en zand worden vervoerd en afgezet.</li><li><b>Benedenloop:</b> het water stroomt rustiger; fijn materiaal zoals klei kan bezinken.</li><li><b>Delta:</b> vertakte riviermonding waar veel sediment wordt afgezet.</li><li><b>Estuarium:</b> trechtervormige riviermonding die samenhangt met een groot verschil tussen eb en vloed.</li><li><b>Duinen:</b> ontstaan wanneer de wind droog zand verplaatst en obstakels, zoals planten, het zand laten ophopen.</li></ul>
+                    </div>
+                </details>
+                <details class="summary-accordion">
+                    <summary><span><b>§ 1.5</b> Het landschap in Hoog-Nederland</span><span class="summary-chevron">⌄</span></summary>
+                    <div class="summary-content">
+                        <p><b>Hoog-Nederland</b> ligt boven zeeniveau en heeft reliëf.</p>
+                        <ul><li><b>IJstijd:</b> ongeveer 200.000 jaar geleden was Nederland een toendra. Landijs uit Scandinavië kwam tot de lijn Haarlem - Utrecht - Nijmegen.</li><li><b>Stuwwallen:</b> zand en grind dat door het ijs omhoog is geduwd, aan het einde en de zijkanten van de ijstongen.</li><li><b>Zwerfstenen en smeltwater:</b> grote stenen bleven na het smelten liggen; smeltwater spoelde delen tussen de stuwwallen weg.</li><li><b>Wonen en landbouw:</b> eerst jagers. Zandgrond is niet vruchtbaar; schapenmest van de heide hielp, tegenwoordig kunstmest.</li></ul>
+                    </div>
+                </details>
+                <details class="summary-accordion">
+                    <summary><span><b>§ 1.6</b> Het landschap in Laag-Nederland</span><span class="summary-chevron">⌄</span></summary>
+                    <div class="summary-content">
+                        <p><b>Laag-Nederland</b> is laag en nat. Achter de zandbanken ontstonden klei en veen.</p>
+                        <ul><li><b>Veen:</b> plantenresten in een moeras, onder water en zonder zuurstof.</li><li><b>Klei:</b> afgezet door overstromingen van de zee en rivieren.</li><li><b>Bescherming:</b> eerst terpen (wierden), later dijken; duinen beschermen een deel van de kust.</li><li><b>Polders:</b> dijken eromheen en een gemaal dat de waterstand regelt. De klei is vruchtbaar.</li></ul>
                     </div>
                 </details>
                 <details class="summary-accordion">
@@ -720,8 +735,10 @@
       </div>
     </div>
 
+    <div><label for="math-mix-mode">Manier van oefenen:</label><select id="math-mix-mode"><option value="test" selected>Toets · nakijken na inleveren</option><option value="practice">Oefenen · uitleg na elk antwoord</option></select></div>
+
     <div class="math-generator-note">
-      <strong>Hoe werkt de slimme generator?</strong> StudyHub maakt telkens nieuwe rekenvarianten met andere getallen, situaties en antwoordopties. De generator werkt volledig lokaal, zonder account, API-key of kosten. Het is geen online AI-model; de vragen komen uit gecontroleerde vraagpatronen op basis van je hoofdstukken.
+      <strong>Hoe werkt de slimme generator?</strong> Bij elke oefentoets krijg je nieuwe rekenvarianten met andere getallen, situaties en antwoordopties op basis van je hoofdstukken.
     </div>
 
     <button id="math-generate-mix" class="btn btn-amber btn-full">✨ Genereer mijn oefentoets</button>
@@ -730,7 +747,7 @@
       <p>StudyHub stelt je oefentoets samen...</p>
       <span>Je toets start automatisch.</span>
     </div>
-    <p class="math-generator-footnote">Alle vragen worden direct nagekeken. Na elk antwoord krijg je een uitgewerkte stap-voor-stap uitleg.</p>
+    <p class="math-generator-footnote">Bij een toets zie je de uitleg pas na het inleveren.</p>
   </div>
 </section>
 
@@ -739,9 +756,9 @@
   <div class="practice-wrap"><div class="practice-card" id="questionCard">
     <div class="practice-meta"><span id="questionCounter">Vraag 1 van 8</span><span id="chapterLabel">HOOFDSTUK 1</span></div><div class="progress"><span id="questionProgress" style="width:0%"></span></div>
     <div class="question" id="questionText"></div><div class="answers" id="answerList"></div><div id="feedback" class="hidden"></div>
-    <div class="practice-actions"><button class="btn btn-light" id="quitPractice">Stoppen</button><button class="btn btn-primary" id="nextQuestion" disabled>Volgende vraag →</button></div>
+    <div class="practice-actions"><button class="btn btn-light" id="quitPractice">Stoppen</button><button class="btn btn-light hidden" id="prevQuestion" type="button">← Vorige</button><button class="btn btn-primary" id="nextQuestion" disabled>Volgende vraag →</button></div>
   </div>
-  <div class="practice-card result-box hidden" id="resultCard"><div class="result-ring" id="resultScore">0/8</div><h2 id="resultTitle">Goed geoefend!</h2><p id="resultMessage"></p><button class="btn btn-primary" id="retryChapter">Opnieuw oefenen</button> <button class="btn btn-light" id="resultOverview">Terug naar overzicht</button></div></div>
+  <div class="practice-card result-box hidden" id="resultCard"><div class="result-ring" id="resultScore">0/8</div><h2 id="resultTitle">Goed geoefend!</h2><p id="resultMessage"></p><div id="testReview" class="test-review"></div><button class="btn btn-primary" id="retryChapter">Opnieuw oefenen</button> <button class="btn btn-light" id="resultOverview">Terug naar overzicht</button></div></div>
 </section>
 
 <section id="formulaView" class="hidden">
@@ -768,14 +785,14 @@
         </section>
 
 
-        <!-- FRANS: vocabulaire, zinnen, grammatica en offline oefenquiz -->
+        <!-- FRANS: vocabulaire, zinnen, grammatica en oefenquiz -->
         <section id="section-french" class="french-app hidden" aria-label="Frans oefenen">
           <section id="french-view-overview" class="french-view">
             <div class="french-hero">
               <div class="french-hero-copy">
                 <div class="french-eyebrow">STUDYHUB · FRANS · HAVO 2</div>
                 <h1>Bonjour! <span>On va apprendre.</span></h1>
-                <p>Leer Franse woorden, oefen voorbeeldzinnen en herhaal de grammatica. Alles staat overzichtelijk bij elkaar en werkt ook offline.</p>
+                <p>Leer Franse woorden, oefen voorbeeldzinnen en herhaal de grammatica. Alles staat overzichtelijk bij elkaar.</p>
                 <div class="french-hero-actions">
                   <button class="btn btn-emerald" id="french-start-quiz" type="button">🎯 Start oefenquiz</button>
                   <button class="btn btn-secondary" type="button" data-french-view="french-vocabulary">🗂️ Bekijk woorden</button>
@@ -793,15 +810,15 @@
             <div class="french-section-heading"><div><div class="section-eyebrow">KIES JE ONDERDEEL</div><h2>Wat wil je oefenen?</h2></div><p>Klik op een onderdeel om te beginnen.</p></div>
             <div class="french-launch-grid">
               <button class="french-launch-card" type="button" data-french-view="french-vocabulary"><span class="french-launch-icon">🗂️</span><strong>Vocabulaire</strong><small>264 Franse woorden met Nederlandse vertaling</small><span class="french-launch-arrow">Open woorden →</span></button>
-              <button class="french-launch-card" type="button" data-french-view="french-sentences"><span class="french-launch-icon">💬</span><strong>Zinnen</strong><small>36 voorbeeldzinnen uit de lesstof</small><span class="french-launch-arrow">Open zinnen →</span></button>
+              <button class="french-launch-card" type="button" data-french-view="french-sentences"><span class="french-launch-icon">💬</span><strong>Zinnen</strong><small>36 voorbeeldzinnen</small><span class="french-launch-arrow">Open zinnen →</span></button>
               <button class="french-launch-card" type="button" data-french-view="french-grammar"><span class="french-launch-icon">📖</span><strong>Grammatica</strong><small>Werkwoorden, grammatica en getallen</small><span class="french-launch-arrow">Open grammatica →</span></button>
             </div>
 
             <div class="french-quiz-launch panel">
-              <div><div class="section-eyebrow">ACTIEF OEFENEN</div><h3>Test wat je al weet</h3><p class="subtitle">Maak een korte meerkeuzequiz met vragen uit je eigen vocabulairebestand.</p></div>
-              <div class="french-quiz-launch-controls"><label for="french-quiz-mode">Onderdeel</label><select id="french-quiz-mode"><option value="vocabulary">Vocabulaire</option><option value="grammar">Grammatica</option><option value="sentences">Zinnen</option><option value="all">Alles door elkaar</option></select><button class="btn btn-emerald" id="french-quiz-launch" type="button">Start quiz →</button></div>
+              <div><div class="section-eyebrow">ACTIEF OEFENEN</div><h3>Test wat je al weet</h3><p class="subtitle">Maak een korte meerkeuzequiz over Franse woorden, voorbeeldzinnen en grammatica.</p></div>
+              <div class="french-quiz-launch-controls"><label for="french-quiz-style">Manier</label><select id="french-quiz-style"><option value="practice">Meerkeuze oefenen</option><option value="test">Toets (nakijken aan het eind)</option><option value="type">Typen (overhoren)</option></select><label for="french-quiz-mode">Onderdeel</label><select id="french-quiz-mode"><option value="vocabulary">Vocabulaire</option><option value="grammar">Grammatica</option><option value="sentences">Zinnen</option><option value="all">Alles door elkaar</option></select><button class="btn btn-emerald" id="french-quiz-launch" type="button">Start quiz →</button></div>
             </div>
-            <p class="french-source-note">De Franse leerstof is overgenomen uit het door jou geüploade bestand <strong>Vocabulaire LSJ 1hv deel B incl. grammaire</strong>. De quiz werkt lokaal en gebruikt geen externe AI.</p>
+            
           </section>
 
           <section id="french-view-vocabulary" class="french-view hidden">
@@ -814,7 +831,7 @@
           <section id="french-view-sentences" class="french-view hidden">
             <div class="french-view-heading"><div><div class="section-eyebrow">FRANS · PHRASES</div><h2>Voorbeeldzinnen</h2><p class="subtitle">Bekijk de Franse zin en draai de kaart om de Nederlandse vertaling te zien.</p></div><button class="btn btn-secondary" type="button" data-french-view="french-overview">← Terug</button></div>
             <div class="french-filter-bar"><label>Hoofdstuk<select id="french-sentence-unit"><option value="all">Alle hoofdstukken</option><option value="5">Hoofdstuk 5</option><option value="6">Hoofdstuk 6</option><option value="7">Hoofdstuk 7</option></select></label><label class="french-search-label">Zoeken<input id="french-sentence-search" type="search" placeholder="Zoek een Franse of Nederlandse zin..."></label></div>
-            <div class="french-list-heading"><span id="french-sentence-count">36 zinnen</span><span>💬 Vertalingen uit je bestand</span></div>
+            <div class="french-list-heading"><span id="french-sentence-count">36 zinnen</span><span>💬 Vertalingen</span></div>
             <div id="french-sentence-grid" class="french-card-grid french-sentence-grid"></div>
           </section>
 
@@ -832,7 +849,7 @@
               <div class="french-quiz-question-label" id="french-quiz-direction">VERTAAL NAAR HET NEDERLANDS</div>
               <h3 id="french-quiz-question">Wat betekent ...?</h3>
               <div id="french-quiz-options" class="french-quiz-options"></div>
-              <p id="french-quiz-feedback" class="french-quiz-feedback" role="status" aria-live="polite"></p>
+              <div id="french-quiz-review" class="test-review"></div><p id="french-quiz-feedback" class="french-quiz-feedback" role="status" aria-live="polite"></p>
               <div class="french-quiz-footer"><span id="french-quiz-score">Score: 0</span><button class="btn btn-emerald" id="french-quiz-next" type="button" disabled>Volgende vraag →</button></div>
             </div>
           </section>
@@ -937,6 +954,7 @@
     </footer>
 
     <script src="french-data.js?v=20261126-french"></script>
-    <script type="module" src="app.js?v=20261126-authfix2"></script>
+    <script src="books.js?v=20261216"></script>
+    <script type="module" src="app.js?v=20261216b"></script>
 </body>
 </html>
