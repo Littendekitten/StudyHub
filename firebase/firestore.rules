@@ -201,6 +201,17 @@ service cloud.firestore {
       }
     }
 
+    // StudyCoins are written only by the Render server (Admin SDK).
+    // Rounds with their answers (coinRounds) stay private through the catch-all.
+    match /wallets/{uid} {
+      allow read: if signedInAs(uid);
+      allow write: if false;
+    }
+    match /coinBoard/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
     // Coupon codes are private: only the authenticated Render Admin SDK can read/write them.
     match /codes/{codeHash} {
       allow read, write: if false;
