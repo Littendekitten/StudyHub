@@ -7,7 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot,
-  runTransaction, serverTimestamp, Timestamp
+  runTransaction, serverTimestamp, Timestamp, query, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 /* ==========================================================================
@@ -253,7 +253,7 @@ import {
                 if (window.studyHubCurrentTab !== 'account') window.studyHubReturnTab = window.studyHubCurrentTab || 'home';
             } else {
                 window.studyHubCurrentTab = tabName;
-                if (tabName === 'home' || tabName === 'books' || isPremiumTab) {
+                if (tabName === 'home' || tabName === 'books' || tabName === 'board' || isPremiumTab) {
                     document.body.classList.remove('subject-open', 'math-open', 'french-open');
                 } else if (isMathTab) {
                     document.body.classList.add('subject-open', 'math-open');
@@ -272,10 +272,10 @@ import {
 
             document.body.classList.toggle(
                 'premium-subject-context',
-                !isAccountTab && tabName !== 'home' && tabName !== 'books' && !isPremiumTab && document.body.classList.contains('premium-mode')
+                !isAccountTab && tabName !== 'home' && tabName !== 'books' && tabName !== 'board' && !isPremiumTab && document.body.classList.contains('premium-mode')
             );
 
-            const sections = ['home', 'books', 'premium', 'tests', 'generator', 'quiz', 'grading', 'results', 'learn', 'summary', 'math', 'french', 'account'];
+            const sections = ['home', 'books', 'board', 'premium', 'tests', 'generator', 'quiz', 'grading', 'results', 'learn', 'summary', 'math', 'french', 'account'];
             sections.forEach(id => {
                 const el = document.getElementById(`section-${id}`);
                 if (el) el.classList.add('hidden');
@@ -1566,6 +1566,8 @@ const studyHubFirebaseConfig = {
 // Replace this with the exact public URL Render assigns to the StudyHub API.
 // Frankfurt API service
 const STUDYHUB_API_BASE_URL = "https://studyhub-22ab.onrender.com";
+// StudyCoins are handled by the same Render service (server/coins.py).
+const STUDYHUB_COINS_API_URL = STUDYHUB_API_BASE_URL;
 
 const studyHubFirebaseApp = initializeApp(studyHubFirebaseConfig);
 const studyHubAuth = getAuth(studyHubFirebaseApp);
@@ -1601,6 +1603,7 @@ let stopProfileListener = null;
 let stopInventoryListener = null;
 let stopVipListener = null;
 let stopStudyListener = null;
+let stopGameListeners = [];
 let vipTimerHandle = null;
 let expiryToastKey = "";
 let adminCodeNextCursor = null;
@@ -1613,6 +1616,8 @@ const userDocRef = (uid) => doc(studyHubDb, "users", uid);
 const inventoryCollectionRef = (uid) => collection(studyHubDb, "users", uid, "inventory");
 const vipDocRef = (uid) => doc(studyHubDb, "users", uid, "vip", "current");
 const studyDocRef = (uid) => doc(studyHubDb, "users", uid, "settings", "study");
+const gameDocRef = (uid) => doc(studyHubDb, "wallets", uid);
+const boardDocRef = (uid) => doc(studyHubDb, "coinBoard", uid);
 const redemptionDocRef = (uid, codeHash) => doc(studyHubDb, "users", uid, "redemptions", codeHash);
 
 function setAuthMessage(message, isError = true) {
@@ -1701,6 +1706,9 @@ function stopUserListeners() {
   if (stopStudyListener) stopStudyListener();
   stopStudyListener = null;
   window.studyHubBooks?.useAccount(null);
+  stopGameListeners.forEach((stop) => stop());
+  stopGameListeners = [];
+  window.studyHubGame?.useAccount(null);
   stopProfileListener = stopInventoryListener = stopVipListener = null;
   if (vipTimerHandle) clearInterval(vipTimerHandle);
   vipTimerHandle = null;
@@ -1764,6 +1772,23 @@ function startUserListeners(user) {
   stopStudyListener = onSnapshot(studyDocRef(user.uid), (snapshot) => {
     window.studyHubBooks?.receive(snapshot.exists() ? snapshot.data() : null);
   }, (error) => showToast(`Boeken laden mislukt: ${friendlyFirebaseError(error)}`));
+
+  window.studyHubGame?.useAccount({
+    uid: user.uid,
+    request: (path, method, body) => studyHubApiRequest(path, { method, body, base: STUDYHUB_COINS_API_URL })
+  });
+  const gameError = (error) => console.warn("StudyCoins laden mislukt:", error);
+  stopGameListeners = [
+    onSnapshot(gameDocRef(user.uid), (snapshot) => {
+      window.studyHubGame?.receiveGame(snapshot.exists() ? snapshot.data() : null);
+    }, gameError),
+    onSnapshot(boardDocRef(user.uid), (snapshot) => {
+      window.studyHubGame?.receiveEntry(snapshot.exists() ? snapshot.data() : null);
+    }, gameError),
+    onSnapshot(query(collection(studyHubDb, "coinBoard"), orderBy("coins", "desc"), limit(20)), (snapshot) => {
+      window.studyHubGame?.receiveBoard(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
+    }, () => window.studyHubGame?.boardError())
+  ];
 
   if (vipTimerHandle) clearInterval(vipTimerHandle);
   vipTimerHandle = setInterval(refreshVipTimer, 1000);
@@ -2142,7 +2167,7 @@ async function studyHubApiRequest(path, options = {}) {
   headers.set("Authorization", `Bearer ${idToken}`);
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
 
-  const response = await fetch(`${STUDYHUB_API_BASE_URL.replace(/\/$/, "")}${path}`, {
+  const response = await fetch(`${(options.base || STUDYHUB_API_BASE_URL).replace(/\/$/, "")}${path}`, {
     method: options.method || "GET",
     headers,
     body: options.body === undefined ? undefined : JSON.stringify(options.body),

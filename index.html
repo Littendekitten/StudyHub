@@ -12,7 +12,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="style.css?v=20261216">
+    <link rel="stylesheet" href="style.css?v=20261216c">
 </head>
 <body>
 
@@ -50,6 +50,8 @@
             <nav>
                 <button class="nav-tab-btn active" id="nav-home" data-tab="home">Overzicht</button>
                 <button class="nav-tab-btn" id="nav-books" type="button" data-tab="books">Mijn boeken</button>
+                <button class="nav-tab-btn" id="nav-board" type="button" data-tab="board">Coins &amp; ranglijst</button>
+                <button class="game-chip hidden" id="game-chip" type="button" aria-label="Je StudyCoins en reeks"><span id="chip-streak">🔥 0</span><span id="chip-coins">🪙 0</span></button>
                 <button class="nav-tab-btn premium-nav hidden" id="nav-premium" data-tab="premium">Study Lab</button>
                 <button class="install-app-btn" id="install-app-btn" type="button" aria-label="Installeer StudyHub op je apparaat">Installeer app</button>
                 <button class="nav-tab-btn account-nav" id="account-button" type="button" data-tab="account">Account</button>
@@ -111,6 +113,11 @@
                 <div><p class="dash-kicker">Havo 2</p><h1 id="dash-title">Waar ga je vandaag voor leren?</h1></div>
                 <button class="btn btn-secondary" type="button" data-go="books">Mijn boeken aanpassen</button>
             </div>
+            <div class="goal-card">
+                <div class="goal-top"><strong>Dagdoel</strong><span id="goal-streak">0 dagen op rij</span></div>
+                <div class="goal-track"><span id="goal-fill"></span></div>
+                <small id="goal-text">Log in om StudyCoins te verdienen</small>
+            </div>
             <h2 class="dash-section">Mijn vakken</h2>
             <div class="grid-tests subject-grid">
                 <div class="test-card featured subject-card subject-card-link" role="button" tabindex="0" aria-label="Open het vak Aardrijkskunde" data-open-subject="aardrijkskunde">
@@ -154,6 +161,18 @@
           <p class="books-intro">Kies welke vakken je volgt, welk boek je op school gebruikt en wanneer je volgende toets is. De oefenstof is nog voor elk boek hetzelfde.</p>
           <div id="books-list" class="books-list"></div>
           <div class="books-footer"><button class="btn btn-emerald" id="books-save" type="button">Opslaan</button><span id="books-status" role="status" aria-live="polite"></span></div>
+        </section>
+
+        <section id="section-board" class="hidden board-page" aria-labelledby="board-title">
+          <div class="dash-head"><div><p class="dash-kicker">Top 20</p><h1 id="board-title">StudyCoins &amp; ranglijst</h1></div></div>
+          <p class="books-intro">Verdien coins in een coinronde: 10 vragen, 10 StudyCoins per goed antwoord. De server kijkt na. Dezelfde vraag telt één keer per dag.</p>
+          <div id="round-start" class="round-start hidden"><button class="btn btn-emerald" type="button" data-round="aardrijkskunde">Aardrijkskunde</button><button class="btn btn-blue" type="button" data-round="wiskunde">Wiskunde</button><button class="btn btn-purple" type="button" data-round="frans">Frans</button></div>
+          <p id="round-status" class="books-intro" role="status" aria-live="polite"></p>
+          <form id="round-form" class="test-review"></form>
+          <p id="board-note" class="books-intro" role="status" aria-live="polite"></p>
+          <form id="board-join" class="board-join hidden"><input id="board-name" maxlength="24" placeholder="Jouw bijnaam" aria-label="Bijnaam"><button class="btn btn-emerald" type="submit">Doe mee</button></form>
+          <ol id="board-list" class="board-list"></ol>
+          <button class="btn btn-secondary hidden" id="board-leave" type="button">Stoppen met de ranglijst</button>
         </section>
 
         <!-- PREMIUM STUDY LAB: available only while VIP Premium Experience is enabled -->
@@ -955,6 +974,8 @@
 
     <script src="french-data.js?v=20261126-french"></script>
     <script src="books.js?v=20261216"></script>
-    <script type="module" src="app.js?v=20261216b"></script>
+    <script src="game.js?v=20261216e"></script>
+    <div id="coin-pop" class="coin-pop hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js?v=20261216e"></script>
 </body>
 </html>
